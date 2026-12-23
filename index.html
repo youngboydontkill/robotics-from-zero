@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotics From Zero — 双路径反溯现代机器人学课程</title>
+  <meta name="description" content="参考 MIT 6.8210《欠驱动机器人学》，从物理控制与Sim-to-Real RL、模仿学习与Flow-VLA两条前沿主航道反溯构建的零基础现代机器人学课程与白盒Python实验。" />
+
+  <!-- KaTeX for crisp LaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Highlight.js for Python/Code syntax highlighting -->
+  <link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/python.min.js"></script>
+
+  <!-- Marked.js for Markdown parsing -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
+
+  <!-- Mermaid for interactive diagrams -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.3.0/dist/mermaid.min.js"></script>
+
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="打开课程目录">☰</button>
+      <a href="#/home" class="brand">
+        <span class="brand-badge">MIT 6.8210 × VLA</span>
+        <span class="brand-title">Robotics From Zero</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="text" placeholder="搜索知识点、公式、算法 (如 LQR / Flow Matching / 雅可比)..." autocomplete="off" />
+        <kbd class="search-kbd">/</kbd>
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <a href="#/labs" class="nav-pill">🧪 7 个实验画廊</a>
+      <button id="theme-toggle" class="icon-btn" title="切换浅色 / 深色模式" aria-label="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Layout -->
+  <div class="app-shell">
+    <!-- Left Sidebar: Course Outline + Study Progress -->
+    <aside id="sidebar" class="sidebar">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>学习进度</span>
+          <span id="progress-text">0 / 12 节</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="课程大纲"></nav>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Center Content Area -->
+    <main class="main-content">
+      <div id="page-container" class="page-container">
+        <div class="loading-state">正在加载课程内容...</div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: On-Page Table of Contents -->
+    <aside id="toc-sidebar" class="toc-sidebar">
+      <div class="toc-title">本页目录</div>
+      <nav id="toc-nav" class="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="关闭大图">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
