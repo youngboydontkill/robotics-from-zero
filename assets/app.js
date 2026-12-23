@@ -139,8 +139,8 @@ function applyTheme(theme) {
   if (hljsLink) {
     hljsLink.href =
       theme === "dark"
-        ? "https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css"
-        : "https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css";
+        ? "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css"
+        : "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github.min.css";
   }
   if (window.mermaid) {
     window.mermaid.initialize({
